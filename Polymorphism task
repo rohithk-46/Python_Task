@@ -1,0 +1,47 @@
+# POLYMORPHISM TASK 
+
+class Employee:
+    def calculate_salary(self):
+        pass
+
+class PermanentEmployee(Employee):
+    def __init__(self, basic_salary, bonus):
+        self.basic_salary = basic_salary
+        self.bonus = bonus
+
+    def calculate_salary(self):
+        return self.basic_salary + self.bonus
+
+
+class ContractEmployee(Employee):
+    def __init__(self, hours, hourly_rate):
+        self.hours = hours
+        self.hourly_rate = hourly_rate
+
+    def calculate_salary(self):
+        return self.hours * self.hourly_rate
+
+
+class Intern(Employee):
+    def __init__(self, daily_stipend, working_days):
+        self.daily_stipend = daily_stipend
+        self.working_days = working_days
+
+    def calculate_salary(self):
+        return self.daily_stipend * self.working_days
+
+
+# Creating objects
+emp1 = PermanentEmployee(30000, 5000)
+emp2 = ContractEmployee(100, 200)
+emp3 = Intern(500, 20)
+
+# Displaying salaries
+print("Permanent Employee Salary:", emp1.calculate_salary())
+print("Contract Employee Salary:", emp2.calculate_salary())
+print("Intern Salary:", emp3.calculate_salary())
+
+#OUTPUT:
+Permanent Employee Salary: 35000
+Contract Employee Salary: 20000
+Intern Salary: 10000
