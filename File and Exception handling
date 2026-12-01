@@ -1,0 +1,27 @@
+# FILE AND EXCEPTION HANDLING 
+
+students = ["Arun", "Bala", "Charan", "Divya", "Kumar"]
+
+try:
+    index = int(input("Enter index number (0-4): "))
+    print("Student Name:", students[index])
+
+except ValueError:
+    print("Invalid Input! Enter a number.")
+
+except IndexError:
+    print("Invalid Index! Enter between 0 and 4.")
+
+#OUTPUT:
+Output 1: Valid Input
+      Enter index number (0-4): 2
+      Student Name: Charan
+
+Output 2: Invalid Index
+      Enter index number (0-4): 8
+      Invalid Index! Enter between 0 and 4.
+
+
+Output 3: Invalid Input
+      Enter index number (0-4): hello
+      Invalid Input! Enter a number.
