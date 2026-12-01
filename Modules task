@@ -1,0 +1,75 @@
+# 1. Math Module – Calculator
+
+import math
+
+num = float(input("Enter a number: "))
+
+print("Square Root:", math.sqrt(num))
+
+if num >= 0 and num.is_integer():
+    print("Factorial:", math.factorial(int(num)))
+else:
+    print("Factorial: Enter a non-negative whole number")
+
+print("Ceiling:", math.ceil(num))
+print("Floor:", math.floor(num))
+
+#OUTPUT:
+Enter a number: 5
+Square Root: 2.23606797749979
+Factorial: 120
+Ceiling: 5
+Floor: 5
+---------------------------------------------------------------------------------------
+
+# 2. Random Module – Number Guessing
+
+
+import random
+
+number = random.randint(1, 50)
+
+while True:
+    guess = int(input("Guess a number (1-50): "))
+
+    if guess > number:
+        print("Too High")
+    elif guess < number:
+        print("Too Low")
+    else:
+        print("Correct! You guessed the number.")
+        break
+
+# OUTPUT:
+Guess a number (1-50): 30
+Too High
+
+Guess a number (1-50): 15
+Too Low
+
+Guess a number (1-50): 22
+Correct! You guessed the number.
+---------------------------------------------------------------------------------------
+
+# 3. DateTime Module – Age Calculator
+
+
+from datetime import date
+
+dob = input("Enter your date of birth (YYYY-MM-DD): ")
+
+birth_date = date.fromisoformat(dob)
+today = date.today()
+
+age = today.year - birth_date.year
+
+if (today.month, today.day) < (birth_date.month, birth_date.day):
+    age -= 1
+
+print("Date of Birth:", birth_date)
+print("Your Age:", age, "years")
+
+# OUTPUT:
+Enter your date of birth (YYYY-MM-DD): 2005-08-15
+Date of Birth: 2005-08-15
+Your Age: 21 years
